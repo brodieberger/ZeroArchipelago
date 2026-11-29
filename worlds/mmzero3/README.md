@@ -15,7 +15,7 @@ There's a PopTracker pack for this world made by ambibii. [Get it here!](https:/
   - Boss portraits are in groups of four like in vanilla, but now you can tab between the pages with left and right on the d-pad (the shoulder buttons work too).
   - Hovering a level tells you its name, how many of its disks you have found, whether it's LOCKED / OPEN / CLEARED, as well as your best rank on that stage if it has been cleared.
   - Picking a level you have already beaten asks you how you want to run it. EXPLORE is the vanilla revisit for picking up disks you missed. RETRY MISSION plays the level as a real mission again, so the boss is back and you get another attempt at the A rank check.
-- To beat the game, clear the Abandoned Research Laboratory. It won't open until you have cleared every other stage AND you are holding a configurable number of secret disks (default: 120)
+- To beat the game, clear the Abandoned Research Laboratory. It won't open until you have cleared a configurable percent of the other stages (default: all) AND you are holding a configurable percent of the secret disks (default: 67%, which is 120)
 - Later NPC conversations, and the checks attached to them, are gated behind the two Story Progress items.
 - EX Skills are awarded based on your score on the level you just completed, rather than on your average score going into that level. (Yes, that's how they worked in the vanilla game). Your global rank score is calculated based on your average of all of your highest scores on completed levels.
 
@@ -37,7 +37,7 @@ The upgrade progress is shown in game as stars in the pause menu, like in Zero 1
 Note: Anything you list in `starting_weapons`  begins at step 1. You will still have to collect the progressive items in order to upgrade it.
 
 ## Legacy Stages
-With `legacy_stages` on, your seed also gets stages from other Mega Man Zero games. Right now only Zero 2's Crystal Cave is implemented. Soon there will be more stages, with an option to shuffle them into the stage pool.
+With `legacy_stages` on, your seed also gets all sixteen stages from Mega Man Zero 2, along with the Chain Rod as a fifth weapon and Zero 2's forms as locations. `all` adds them on top of Zero 3's for 32 stages, and `shuffle` swaps some of them in for Zero 3's stages.
 
 Requires a Mega Man Zero 2 US ROM in order to pull the necessary data.
 
@@ -56,23 +56,25 @@ Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis 
 
 ## Options
 - `required_secret_disks`:  
-  How many disks you need to be holding before the final stage will open (In addition to clearing every other level). Default is 120, max is 180.
+  The percentage of the 180 secret disks you need to be holding before the final stage will open. Default is 67%, which is 120 disks.
+
+- `required_stage_clears`:  
+  The percentage of the other stages you need to clear before the final stage will open. Default is 100%.
 
 - `final_stage_rank`:  
-  The rank every other stage's best clear must reach before the final stage opens. Default is F, which means any clear will do. `none` drops the clears entirely: the final stage opens as soon as you hold the required secret disks.
+  The rank you must get on clearing a stage in order to count toward opening the final stage. Default is F, which means any clear will count.
+
+- `ex_skill_rank`:  
+  The rank you must get on clearing a stage in order to send that stage's EX Skill check (the "A+ Rank Clear" locations). Default is A, matching vanilla. Set to F to get the check on any clear. The fusion elf that increases your rank works to unlock that check on one stage too!
 
 - `starting_weapons`:  
   Which of the four you begin with. To give all, use `starting_weapons: ['Buster', 'Z-Saber', 'Recoil Rod', 'Shield Boomerang']` 
 
-- `ex_skill_rank`:  
-  The rank a stage clear needs to send that stage's EX Skill check (the "A+ Rank Clear" locations). Default is A, matching vanilla. Set to F to get the check on any clear. The fusion elf that increases your rank works to unlock that check on one stage per fuse.
-
 - `extra_life_sanity`:  
-  The game's ten static 1-UPs become location checks. Unchecked ones display in game with the Archipelago logo.
+  The game's static 1-UP pickups become location checks.
 
 - `itemsanity`:  
-  The game's 82 static life capsules and E-Crystals become location checks. Unchecked ones
-  display in game with the Archipelago logo.
+  The game's 82 static life capsules and E-Crystals become location checks.
 
 - `select_button`:  
   The select button's functionality. Choose between Cycling the sub weapon (default), the main weapon, the head, body or foot chip, or use the fullest subtank.
@@ -89,6 +91,15 @@ Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis 
 
 - `infinite_lives`:  
   Infinite Lives.
+
+- `attack_mode_b`:  
+  Start a new game with the attack mode set to Type B instead of Type A. Saves you several seconds at the start of a run.
+
+- `double_tap_dash`:  
+  Disable to remove double tapping to dash, leaving you to only dash with the dash button. On by default, as in the vanilla game. 
+
+- `air_spin_slash`:  
+  Changes how the spinning slash from cyber elf Malthas (Disk 066) is performed: holding up while air slashing (vanilla), every air slash as in Zero 1 and 2, or pressing attack again during an air slash as in ZX.
 
 - `randomize_enemies`:  
     Randomize each enemy spawn location. Also includes the spawning of mettaur and Battle Network 3 enemies!
@@ -117,10 +128,13 @@ Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis 
   Every stage is drawn in a randomly chosen color scheme.
 
 - `shop_slots` / `shop_price_scale`:  
-  How many slots Cerveau's shop has (default 16, max 48) and how expensive they are, as a percentage.
+  How many slots Cerveau's shop has (default 30, max 90) and how expensive they are, as a percentage.
 
 - `legacy_stages`:  
-  Adds stages from other Zero games, currently only Zero 2's Crystal Cave. Needs a Zero 2 ROM.
+  Adds Mega Man Zero 2's sixteen stages: `all` to add them on top of Zero 3's for 32 stages total, or `shuffle` to shuffle them around with Zero 3's instead. Requires a Zero 2 ROM in your Archipelago folder.
+
+- `legacy_shuffle_count`:  
+  ONLY WHEN `shuffle` is selected for legacy_stages. How many of Zero 3's 15 stages are replaced, or `coin_flip` (default) for a 50/50 chance each. NOTE: Z2 Stages have less locations than Zero 3 stages, so shuffling stages can cause generation failures due to the lack of locations. If this were to happen, the world will automatically add slots to Cerveaus shop until the world can generate. Enable Extra-Life Sanity or Itemsanity for more locations if desired.
 
 - `start_inventory_from_pool`:  
   Starting inventory but the items don't appear in the pool.
@@ -134,8 +148,8 @@ Items and locations are sorted into groups. Try using `!hint`.
 
 | locations | |
 | --- | --- |
-| per stage | `Resistance Base` (all three mission sets), `Aegis Volcano Base`, `Sunken Library`, `Z2 Crystal Cave`, and so on |
-| by type | `Secret Disks`, `Stage Clears`, `Chips`, `A+ Rank Clears`, `Subtanks`, `Weapons`, `1-UPs`, `Minibosses`, `Itemsanity`, `Shop`, `Cyber Elves` |
+| per stage | `Resistance Base` (all three mission sets), `Aegis Volcano Base`, `Sunken Library`, `Z2 Sand Wilderness`, and so on |
+| by type | `Secret Disks`, `Stage Clears`, `Chips`, `A+ Rank Clears`, `Subtanks`, `Weapons`, `1-UPs`, `Minibosses`, `Refights`, `Itemsanity`, `Shop`, `Cyber Elves`, `Forms` |
 
 | items | |
 | --- | --- |

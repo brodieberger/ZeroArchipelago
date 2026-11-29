@@ -184,7 +184,10 @@ class LegacyStages(Choice):
 
     Off: Zero 3's 16 stages only.
 
-    Shuffle: still 16 stages, but Zero 2 stages take the place of some of Zero 3's.
+    Shuffle: still 16 stages, but Zero 2 stages take the place of some of Zero 3's. Zero 2's stages have fewer checks,
+    so when the seed has more items than locations (which would fail a generation), 
+    Cerveau's shop gets added slots to accommodate (see shop_slots).
+    Recommended to turn on Extra-Life Sanity or itemsanity for more slots as well..
 
     All: all 16 Zero 2 stages added to the world, for 32 stages in total.
     
@@ -196,22 +199,6 @@ class LegacyStages(Choice):
     option_shuffle = 1
     option_all = 2
     default = 0
-
-
-class CutSecretDisks(Toggle):
-    """
-    (WIP)
-
-    Your seed may fail to generate if not enough locations are included (likely due to shuffling Zero 2 stages which have fewer checks).
-
-    You can try to add more shop slots, extra life sanity, or itemsanity to prevent this, or finally enable this option as a last resort.
-
-    Off: the seed fails to generate, saying how many checks it is short.
-
-    On: Secret Disks are removed until the seed can successfully generate. The world will remove the least useful disks first, from text files, cosmetics,
-    base decorations, E-Crystal disks, then cyber elves.
-    """
-    display_name = "Cut Secret Disks"
 
 
 class LegacyShuffleCount(NamedRange):
@@ -263,7 +250,10 @@ class AirSpinSlash(Choice):
 
 
 class ShopSlots(Range):
-    """How many slots Cerveau's shop stocks."""
+    """How many slots Cerveau's shop stocks.
+
+    Note: If there are more items than locations in the world during generation, this number will increase. (See "Legacy Shuffle Count").
+    """
     display_name = "Shop Slots"
     range_start = 0
     range_end = 90
@@ -307,7 +297,6 @@ mmzero3_option_groups = [
     OptionGroup("Legacy Stages (Zero 2)", [
         LegacyStages,
         LegacyShuffleCount,
-        CutSecretDisks,
     ]),
     OptionGroup("Sanity Options", [
         ExtraLifeSanity,
@@ -369,7 +358,6 @@ class MMZero3Options(PerGameCommonOptions):
     shop_price_scale: ShopPriceScale
     legacy_stages: LegacyStages
     legacy_shuffle_count: LegacyShuffleCount
-    cut_secret_disks: CutSecretDisks
     trap_percentage: TrapPercentage
     enabled_traps: EnabledTraps
     death_link: DeathLink

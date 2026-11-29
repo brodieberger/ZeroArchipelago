@@ -10,7 +10,6 @@ mmzero3_options_presets: Dict[str, Dict[str, Any]] = {
         # Legacy Stages (Zero 2)
         "legacy_stages": "shuffle",
         "legacy_shuffle_count": "coin_flip",
-        "cut_secret_disks": True,
 
         # Sanity Options
         "extra_life_sanity": True,

@@ -25,6 +25,8 @@ Clear the Abandoned Research Laboratory and defeat Omega. The stage only opens o
 
 `legacy_stages` adds stages from Mega Man Zero 2. With `all`, all sixteen are added onto Zero 3's, for a total of 32 accessible stages. With `shuffle`, the seed keeps 16 stages: Zero 2 stages take the place of some of Zero 3's (how many is `legacy_shuffle_count`), and a stage in a slot that gave an armor chip still gives that chip when cleared.
 
+Zero 2's stages have fewer checks than Zero 3's, so a shuffled seed can have more items than locations, which will cause a generation to fail. In that case, Cerveau's shop gets extra slots until the world can generate. `itemsanity` and `extra_life_sanity` can add locations to help as well.
+
 This option also adds the Chain Rod as a fifth weapon, with the five `Progressive Chain Rod` items.
 You need your own Mega Man Zero 2 (USA) ROM to patch a seed with legacy stages. See the setup guide.
 

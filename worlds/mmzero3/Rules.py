@@ -97,15 +97,19 @@ def set_rules(world: "MMZero3World") -> None:
 
     # Location rules: Mobility required (Double Jump or Recoil Rod)
     for loc_name in [
-        "Aegis Volcano Base (3) 026: Platform Above First Room",
-        "Aegis Volcano Base (5) 073: Platform After Pushed Container",
-        "Old Residential Subtank: Top Left Past Bombers",
         "Forest of Anatre (7) 076: Above 9th Button",
         "Giant Elevator 1-UP: 1st Passage High Ledges",
-        "Aegis Volcano Base Energy: Platform Above First Room",
-        "Old Residential E-Crystal (13): Top Left Past Bombers",
     ]:
         world.add_location_rule(loc_name, has_mobility)
+
+    # Recoil Rod, or Double Jump and the Chain Rod
+    for loc_name in [
+        "Old Residential Subtank: Top Left Past Bombers",
+        "Old Residential E-Crystal (13): Top Left Past Bombers",
+    ]:
+        world.add_location_rule(loc_name, lambda state: has_rod(state)
+                                or (state.has("Double Jump Foot Chip", player)
+                                    and has_weapon_at(state, "Chain Rod", "Owns")))
 
     # Location rules: Flame Body Chip required
     for loc_name in [
@@ -129,15 +133,6 @@ def set_rules(world: "MMZero3World") -> None:
     # Flame Body Chip + Recoil Rod
     world.add_location_rule("Old Residential (2) 001: Stump Door",
                             lambda state: has_flame(state) and has_rod(state))
-
-    # Mobility OR Splash Jump Foot Chip
-    for loc_name in [
-        "Frontline Ice Base (1) 066: Top Route Tower",
-        "Frontline Ice Base Energy: Top Route Tower",
-    ]:
-        world.add_location_rule(
-            loc_name,
-            lambda state: state.has("Disk 005: Splash Jump Foot Chip", player) or has_mobility(state))
 
     # Technically reachable without
     world.add_location_rule("Missile Factory Energy (2): Missile Top Right",
@@ -173,6 +168,15 @@ def set_rules(world: "MMZero3World") -> None:
         world.add_location_rule(loc_name, lambda state: has_mobility(state)
                                 or has_weapon_at(state, "Chain Rod", "Owns")
                                 or state.has("Disk 048: Putite (Non-Lethal Spikes)", player))
+
+    for loc_name in [
+        "Aegis Volcano Base (3) 026: Platform Above First Room",
+        "Aegis Volcano Base (5) 073: Platform After Pushed Container",
+        "Aegis Volcano Base Energy: Platform Above First Room",
+        "Forest of Dysis Cyber Elf Kereff: Ruins Ceiling",
+        "Power Room 1-UP (1): Upper Left Spike Room",
+    ]:
+        world.add_location_rule(loc_name, lambda state: has_mobility(state) or has_weapon_at(state, "Chain Rod", "Owns"))
 
     world.add_location_rule("Yggdrasil 1-UP: Above Spikes",
                             lambda state: state.has("Double Jump Foot Chip", player)
