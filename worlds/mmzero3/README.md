@@ -134,7 +134,7 @@ Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis 
   Adds Mega Man Zero 2's sixteen stages: `all` to add them on top of Zero 3's for 32 stages total, or `shuffle` to shuffle them around with Zero 3's instead. Requires a Zero 2 ROM in your Archipelago folder.
 
 - `legacy_shuffle_count`:  
-  ONLY WHEN `shuffle` is selected for legacy_stages. How many of Zero 3's 15 stages are replaced, or `coin_flip` (default) for a 50/50 chance each. NOTE: Z2 Stages have less locations than Zero 3 stages, so shuffling stages can cause generation failures due to the lack of locations. If this were to happen, the world will automatically add slots to Cerveaus shop until the world can generate. Enable Extra-Life Sanity or Itemsanity for more locations if desired.
+  ONLY WHEN `shuffle` is selected for legacy_stages. How many of Zero 3's 15 stages are replaced, or `coin_flip` (default) for a 50/50 chance each. NOTE: Zero 2 stages have fewer locations than Zero 3 stages, so shuffling stages can cause generation failures due to the lack of locations. If this were to happen, the world will automatically add slots to Cerveaus shop until the world can generate. Enable Extra-Life Sanity or Itemsanity for more locations if desired.
 
 - `start_inventory_from_pool`:  
   Starting inventory but the items don't appear in the pool.
@@ -148,7 +148,7 @@ Items and locations are sorted into groups. Try using `!hint`.
 
 | locations | |
 | --- | --- |
-| per stage | `Resistance Base` (all three mission sets), `Aegis Volcano Base`, `Sunken Library`, `Z2 Sand Wilderness`, and so on |
+| per stage | `Resistance Base` (all three mission sets), `Aegis Volcano Base`, `Sunken Library`, `Sand Wilderness`, and so on |
 | by type | `Secret Disks`, `Stage Clears`, `Chips`, `A+ Rank Clears`, `Subtanks`, `Weapons`, `1-UPs`, `Minibosses`, `Refights`, `Itemsanity`, `Shop`, `Cyber Elves`, `Forms` |
 
 | items | |
@@ -170,6 +170,7 @@ For example: `!hint Stage Access` or `!missing Sub Arcadia`.
     - This item is a pain in the ass in the normal game too. I'll probably just add some kind of block there.
   - Abandoned Research Laboratory: the last part of the level lacks enemies. I don't know why yet.
   - Oceanic Highway Ruins: an enemy near the start can look scrambled during the opening cutscene with Childre.
+- The Zero 2 levels are also an early work in progress. Many of the bugs are undocumented right now. But expect a lot of small graphic issues or minor gameplay differences. If you find anything big or gamebreaking, please feel free to report these issues on the discord.
 - The item popup only shows one at a time, skipping multiple if they arrive at the same time, or if you received them during a cutscene.
   
 ## Planned Features.

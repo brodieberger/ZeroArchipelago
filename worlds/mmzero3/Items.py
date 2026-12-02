@@ -28,14 +28,14 @@ stage_names = [
 ]
 
 # Stages from other Zero games, legacy_stages.
-legacy_stage_names = ["Z2 Sand Wilderness", "Z2 Computer Zone", "Z2 Train", "Z2 Power Room", "Z2 Forest of Dysis", "Z2 Residential Area",
-                      "Z2 Bombardment Aircraft", "Z2 Forest of Notus", "Z2 Computer Zone 2", "Z2 Crystal Cave", "Z2 Shuttle Factory", "Z2 Neo Arcadia Temple", "Z2 Temple of Flame", "Z2 Temple of Ice", "Z2 Temple of Wind", "Z2 Yggdrasil"]
+legacy_stage_names = ["Sand Wilderness", "Computer Zone", "Train", "Power Room", "Forest of Dysis", "Residential Area",
+                      "Bombardment Aircraft", "Forest of Notus", "Computer Zone 2", "Crystal Cave", "Shuttle Factory", "Neo Arcadia Temple", "Temple of Flame", "Temple of Ice", "Temple of Wind", "Yggdrasil"]
 
 # Zero 2's stages in game order.
-zero2_stages = ["Z2 Sand Wilderness", "Z2 Computer Zone", "Z2 Train", "Z2 Power Room", "Z2 Forest of Dysis",
-                "Z2 Residential Area", "Z2 Bombardment Aircraft", "Z2 Forest of Notus", "Z2 Computer Zone 2",
-                "Z2 Crystal Cave", "Z2 Shuttle Factory", "Z2 Neo Arcadia Temple", "Z2 Temple of Flame",
-                "Z2 Temple of Ice", "Z2 Temple of Wind", "Z2 Yggdrasil"]
+zero2_stages = ["Sand Wilderness", "Computer Zone", "Train", "Power Room", "Forest of Dysis",
+                "Residential Area", "Bombardment Aircraft", "Forest of Notus", "Computer Zone 2",
+                "Crystal Cave", "Shuttle Factory", "Neo Arcadia Temple", "Temple of Flame",
+                "Temple of Ice", "Temple of Wind", "Yggdrasil"]
 
 # Weapon as they appear in game order.
 weapon_names = ["Buster", "Z-Saber", "Recoil Rod", "Shield Boomerang"]
