@@ -161,6 +161,14 @@ def set_rules(world: "MMZero3World") -> None:
     ]:
         world.add_location_rule(loc_name, lambda state: has_weapon_at(state, "Chain Rod", "Owns"))
 
+    # Can only reach with the buster
+    for loc_name in [
+        "Power Room Miniboss: 1st Gazamir",
+        "Power Room Miniboss: 2nd Gazamir",
+        "Power Room Cyber Elf Dable: Destroy U4",
+    ]:
+        world.add_location_rule(loc_name, lambda state: has_weapon_at(state, "Buster", "Owns"))
+
     for loc_name in [
         "Forest of Dysis Subtank: Inside Spike Pit",
         "Forest of Notus Cyber Elf Mitick: Above Breakable Block",
