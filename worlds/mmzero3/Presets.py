@@ -14,7 +14,7 @@ mmzero3_options_presets: Dict[str, Dict[str, Any]] = {
         # Sanity Options
         "extra_life_sanity": True,
         "itemsanity": False,
-        "shop_slots": 30,
+        "shop_slots": 60,
         "shop_price_scale": 100,
 
         # Optional Randomization

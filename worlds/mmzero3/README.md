@@ -10,14 +10,15 @@ There's a PopTracker pack for this world made by ambibii. [Get it here!](https:/
 
 ## General Information (IMPORTANT)
 - **Locations:** All 180 secret disks, stage clears, an A+ rank clear in each of the 15 stages, the nine armor chips, both sub tanks, Cerveau's Recoil Rod and Shield Boomerang, and eleven miniboss fights. Optionally 10 extra life pickups, 82 itemsanity items, a configurable number of shop slots, and the legacy stages' checks.
-- **Item pool:** 180 secret disks, four weapons as progressive upgrade unlocks, nine armor chips, twelve EX Skills, two sub tanks, fifteen stage access items and two Story Progress items. E-Crystals are filler, along with traps if you turn them on. `legacy_stages` adds the Chain Rod and sixteen more stage access items.
+- **Item pool:** 180 secret disks, four weapons as progressive upgrade unlocks, nine armor chips, twelve EX Skills, two sub tanks, fifteen stage access items and two Story Progress items. E-Crystal pickups and optional traps are filler.
 - There's a modified mission select screen, which allows you to select from any level as long as you have its access item.
   - Boss portraits are in groups of four like in vanilla, but now you can tab between the pages with left and right on the d-pad (the shoulder buttons work too).
   - Hovering a level tells you how many of its secret disks, items, 1-UPs, and bosses you have found, as well as your best rank achieved.
-  - Picking a level you have already beaten asks you how you want to run it. EXPLORE is the vanilla revisit for picking up disks you missed. RETRY MISSION plays the level as a real mission again, so the boss is back and you get another attempt at the A rank check.
+  - Picking a level you have already beaten asks you how you want to replay it. EXPLORE is the vanilla revisit for picking up disks you missed. RETRY MISSION plays the level as a regular mission again, so the boss is back and you get another attempt at the A rank check.
 - To beat the game, clear the Abandoned Research Laboratory. It won't open until you have cleared a configurable percent of the other stages (default: all) AND you are holding a configurable percent of the secret disks (default: 67%, which is 120)
 - Later NPC conversations, and the checks attached to them, are gated behind the two Story Progress items.
 - EX Skills are awarded based on your score on the level you just completed, rather than on your average score going into that level. (Yes, that's how they worked in the vanilla game). Your global rank score is calculated based on your average of all of your highest scores on completed levels.
+- `legacy_stages` adds all stages from Mega Man Zero 2, as well as the Chain Rod. Can either shuffle the stages into the Zero 3 stages, or add them all on top. Requires a Zero 2 USA ROM to generate.
 
 ## Weapon Progression
 
@@ -172,7 +173,7 @@ For example: `!hint Stage Access` or `!missing Sub Arcadia`.
     - This item is a pain in the ass in the normal game too. I'll probably just add some kind of block there.
   - Abandoned Research Laboratory: the last part of the level lacks enemies. I don't know why yet.
   - Oceanic Highway Ruins: an enemy near the start can look scrambled during the opening cutscene with Childre.
-- The Zero 2 levels are also an early work in progress. Many of the bugs are undocumented right now. But expect a lot of small graphic issues or minor gameplay differences. If you find anything big or gamebreaking, please feel free to report these issues on the discord.
+- The Zero 2 levels are also an early work in progress. Many of the bugs are undocumented right now. But expect a lot of small graphic issues, minor gameplay differences, or slight incorrect randomization logic. If you find anything big or gamebreaking, please feel free to report these issues on the discord.
   
 ## Planned Features.
 - A weapon wheel on SELECT for swapping chips and weapons without opening the menu. Right now you can only select one at once.
