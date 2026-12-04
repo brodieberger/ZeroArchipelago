@@ -605,9 +605,9 @@ location_data_table: Dict[str, MMZero3LocationData] = {
 }
 
 # Cerveau's shop
-# Max 90 slots: locations 703–792
+# Max 90 slots, locations 703 to 792
 def shop_slot_is_stocked(slot: int) -> Callable[["MMZero3World"], bool]:
-    """can_create for one shop slot: the seed stocks the first shop_slots of them."""
+    """Slots past shop_slots are not created in the seed."""
     def can_create(world: "MMZero3World") -> bool:
         return slot < world.options.shop_slots.value
 
@@ -653,7 +653,7 @@ location_categories: Dict[str, Container[int]] = {
 
 
 def build_location_name_groups() -> Dict[str, Set[str]]:
-    """Item Groups. One per stage and one per kind of check."""
+    """Location groups by stage and by type of check."""
     groups: Dict[str, Set[str]] = {}
 
     for name, data in location_data_table.items():

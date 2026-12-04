@@ -111,7 +111,7 @@ class MMZero3World(World):
         self.multiworld.local_early_items[self.player][first_stage_access] = 1
 
     def roll_slot_stages(self) -> List[str]:
-        """Zero 3's 15 stage slots in order, each holding its own stage or, with shuffle, a Zero 2 one."""
+        """15 stages (excludes final stage). Handles stage shuffle logic."""
         stages = list(stage_names)
         if self.options.legacy_stages != LegacyStages.option_shuffle:
             return stages

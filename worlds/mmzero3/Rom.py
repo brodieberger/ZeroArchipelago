@@ -286,7 +286,7 @@ TALLY_GROUPS = {
 
 
 def tally_stage(region: str):
-    """The results screen a region's checks count on: stageID - 1, or AP_TALLY_LEGACY + import."""
+    """Which stage's results screen counts this region's checks."""
     if region in stage_names:
         return stage_names.index(region)
     if region == "Abandoned Research Laboratory":
@@ -297,7 +297,7 @@ def tally_stage(region: str):
 
 
 def tally_table(world: "MMZero3World") -> bytes:
-    """gApTally: for each location id in this seed, its stage and its slot on the results screen."""
+    """gApTally: stage and results screen."""
     table = bytearray([Data.AP_TALLY_NONE]) * Data.TALLY_COUNT
     for location in world.multiworld.get_locations(world.player):
         stage = tally_stage(location_data_table[location.name].region)
@@ -331,6 +331,7 @@ def write_tokens(world: "MMZero3World", patch: MMZero3ProcedurePatch) -> None:
         u8  slotImport[15];
         u8  requiredStages;
         u16 totalChecks;
+        u8  playerName[64];
     };
 
     slotImport is the legacy stage in each Zero 3 stage's slot.
@@ -341,6 +342,8 @@ def write_tokens(world: "MMZero3World", patch: MMZero3ProcedurePatch) -> None:
     And gApShopItems, one record for each shop slot, saying what is in it.
 
     And gApTally, the results screen's count of each stage's checks.
+
+    The rest are just other options. Should be self explanatory.
     """
     starting_weapons = 0
     for name in world.starting_weapons:
@@ -366,6 +369,7 @@ def write_tokens(world: "MMZero3World", patch: MMZero3ProcedurePatch) -> None:
         "doubleTapDash": 1 if world.options.double_tap_dash.value else 0,
         "airSpinSlash": world.options.air_spin_slash.value,
         "randomEnemies": 1 if world.enemies else 0,
+        "playerName": world.player_name.encode("utf-8").ljust(Data.SEED_CONFIG_FIELDS["playerName"][1], b"\0"),
         "slotImport": bytes(legacy_stage_names.index(stage) if stage in legacy_stage_names else Data.AP_SLOT_OWN
                             for stage in world.slot_stages),
     }

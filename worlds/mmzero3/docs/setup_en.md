@@ -45,8 +45,8 @@ Alternatively, you can double click on the .apmmzero3 file and open with the Arc
 
 ## Connecting to a Server
 
-1. Double click your .apmmz3 or use the "Open Patch" option in the ArchipelagoLauncher
+1. Double click your .apmmzero3 file or use the "Open Patch" option in the ArchipelagoLauncher
 2. The emulator and client will eventually connect to each other. The BizHawk Client window should say that it
 connected and recognized Mega Man Zero 3.
 3. To connect the client to the server, enter your room's address and port (e.g. `archipelago.gg:38281`) into the
-top text field of the client and click Connect, then enter your player name you set in the YAML.
+top text field of the client and click Connect. The client reads your player name from the patched ROM.

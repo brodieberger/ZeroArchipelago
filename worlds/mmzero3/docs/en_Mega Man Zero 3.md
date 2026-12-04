@@ -12,10 +12,8 @@ access item for. Secret disks, weapons, armor chips, EX skills and sub tanks are
 Clearing a stage always brings you back to the Resistance Base, and you can leave any stage at any time.
 
 The mission select screen shows the boss portraits in pages of four, like in vanilla. Use left and right on the d-pad
-(or the shoulder buttons) to switch pages. Hovering a stage shows its name, how many of its secret disks you have found,
-whether it is LOCKED, OPEN or CLEARED, and your best rank on it. Picking a stage you have already cleared gives you two
-choices: EXPLORE is the vanilla revisit for picking up disks you missed, and RETRY MISSION plays the stage as a real
-mission again, with the boss included, for another try at the A+ rank check.
+(or the shoulder buttons) to switch pages. Hovering a stage shows the stage's missing checks. (secret disks, items, 1-UPs, bosses, best rank). 
+Picking a stage you have already allows you to revisit the stage like vanilla, or retry the stage completely, which respawns the boss and allows you to try the A+ rank check again.
 
 ## What is the goal?
 
@@ -55,7 +53,7 @@ Items:
 - Nine armor chips
 - Twelve EX skills
 - Two sub tanks
-- Fifteen stage access items, plus one per legacy stage with `legacy_stages`
+- Fifteen stage access items, and an added sixteen with `legacy_stages`
 - Two Story Progress items
 - E-Crystals as filler, and traps if `trap_percentage` is enabled.
 
@@ -88,6 +86,7 @@ This works a lot like the weapon level system from Zero 1 and 2, with your progr
 | Z-Saber | weapon, 2nd slash, 3rd slash, charged slash, damage +1, +2, +3 |
 | Recoil Rod | weapon, charged rod, damage +1, +2, +3 |
 | Shield Boomerang | weapon, charged throw, damage +1, +2, +3 |
+| Chain Rod (with `legacy_stages`) | weapon, charged spin, damage +1, +2, +3 |
 
 ## What other changes are made to the game?
 
@@ -109,7 +108,7 @@ These work with `!hint`, for example `!hint Stage Access` or `!missing Sub Arcad
 | Locations | |
 | --- | --- |
 | Per stage | `Resistance Base` (all three mission sets), `Aegis Volcano Base`, `Sunken Library`, and so on |
-| By type | `Secret Disks`, `Stage Clears`, `Chips`, `A+ Rank Clears`, `Subtanks`, `Weapons`, `1-UPs`, `Minibosses`, `Refights`, `Itemsanity`, `Shop`, `Cyber Elves` |
+| By type | `Secret Disks`, `Stage Clears`, `Chips`, `A+ Rank Clears`, `Subtanks`, `Weapons`, `1-UPs`, `Minibosses`, `Refights`, `Itemsanity`, `Shop`, `Cyber Elves`, `Forms` |
 
 | Items | |
 | --- | --- |
