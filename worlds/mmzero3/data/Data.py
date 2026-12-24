@@ -36,6 +36,9 @@ AP_ELVES_AUTO = 2
 AP_AIR_SPIN_HOLD_UP = 0
 AP_AIR_SPIN_JUMP_SLASH = 1
 AP_AIR_SPIN_DOUBLE_TAP = 2
+AP_ZERO_COLOR_BODY_CHIP = 0
+AP_ZERO_COLOR_FORM = 1
+AP_ZERO_COLOR_FIXED = 2
 AP_LOC_EXLIFE_FIRST = 231
 AP_EXLIFE_COUNT = 10
 AP_LOC_ITEMSANITY_FIRST = 301
@@ -103,17 +106,17 @@ STAGE_ID = 0x000301A0
 STAGE_AREA = 0x000300E1
 
 # gApShopPrices
-SHOP_PRICES_ROM_OFFSET = 0x00103254
+SHOP_PRICES_ROM_OFFSET = 0x00103CC0
 SHOP_PRICES_COUNT = 90
 SHOP_PRICES_ELEMENT_SIZE = 2
 
 # gApShopItems
-SHOP_ITEMS_ROM_OFFSET = 0x00103308
+SHOP_ITEMS_ROM_OFFSET = 0x00103D74
 SHOP_ITEMS_COUNT = 90
 SHOP_ITEMS_SIZE = 68
 
 # gApTally
-TALLY_ROM_OFFSET = 0x001080F4
+TALLY_ROM_OFFSET = 0x00108B60
 TALLY_COUNT = 793
 
 # The game's text encoding, for names the shop prints
@@ -205,8 +208,8 @@ CHARMAP = {
 }
 
 # gApSeedConfig, ROM data
-SEED_CONFIG_ROM_OFFSET = 0x00100638
-SEED_CONFIG_SIZE = 100
+SEED_CONFIG_ROM_OFFSET = 0x001010A0
+SEED_CONFIG_SIZE = 104
 SEED_CONFIG_FIELDS = {   # ap.h name: (offset, size)
     "requiredDisks": (0, 2),
     "startingWeapons": (2, 1),
@@ -225,29 +228,32 @@ SEED_CONFIG_FIELDS = {   # ap.h name: (offset, size)
     "randomEnemies": (15, 1),
     "doubleTapDash": (16, 1),
     "airSpinSlash": (17, 1),
-    "slotImport": (18, 15),
-    "requiredStages": (33, 1),
-    "totalChecks": (34, 2),
-    "playerName": (36, 64),
+    "zeroColor": (18, 1),
+    "zeroFixedColor": (19, 1),
+    "hitBlood": (20, 1),
+    "slotImport": (21, 15),
+    "requiredStages": (36, 1),
+    "totalChecks": (38, 2),
+    "playerName": (40, 64),
 }
 
 # Stage id: the ROM offset and byte size of each BG palette
 STAGE_PALETTES = {
-    1: [(0xDAC5D0, 96), (0xDAF130, 128), (0xDB2BF0, 192), (0xDB5770, 192), (0xDB7904, 128)],
-    2: [(0xDC9BD4, 192), (0xDCD894, 192), (0xDD1314, 192), (0xDD5354, 224), (0xDD7360, 192), (0xDD92F4, 192), (0xDDA8B8, 96)],
-    3: [(0xDDD854, 192), (0xDDF874, 224), (0xDE2110, 224), (0xDE3BF8, 160)],
-    4: [(0xDEB804, 224), (0xDEF7E4, 128), (0xDF2EA4, 32), (0xDF6EC4, 192), (0xDFAF84, 224)],
-    5: [(0xDFDF14, 160), (0xE00828, 192), (0xE03564, 160), (0xE05B18, 96)],
-    6: [(0xE07878, 192), (0xE09624, 192), (0xE0AD7C, 64), (0xE0C3EC, 224), (0xE0DAD0, 224), (0xE106C4, 192), (0xE119F8, 224)],
-    7: [(0xE1405C, 224), (0xE17E3C, 224), (0xE18D5C, 32), (0xE19814, 32)],
-    8: [(0xE1C1A0, 224), (0xE1F4D0, 192), (0xE20FA0, 224), (0xE22DDC, 224)],
-    9: [(0xE24588, 224), (0xE27418, 224), (0xE299DC, 224), (0xE2B590, 224), (0xE2D8C8, 192)],
-    10: [(0xE2FCAC, 192), (0xE31A4C, 224), (0xE33C34, 160), (0xE357E8, 96)],
-    11: [(0xE398AC, 224), (0xE3CE0C, 224), (0xE4052C, 192), (0xE430AC, 128), (0xE4712C, 224)],
-    12: [(0xDAC5D0, 96), (0xDBB944, 96), (0xDBF224, 64), (0xDC2E64, 160), (0xDC5B08, 64)],
-    13: [(0xDDF874, 224), (0xDE57B4, 224), (0xDE71CC, 224), (0xDE8F34, 224)],
-    14: [(0xE496D4, 160), (0xE4B9D4, 96), (0xE4E4E4, 96), (0xE50890, 96), (0xE53564, 96)],
-    15: [(0xE55848, 224), (0xE57AE4, 160), (0xE59254, 128), (0xE5BA1C, 224)],
-    16: [(0xE5DCAC, 224), (0xE60924, 192), (0xE61920, 160), (0xE641DC, 224), (0xE67DC8, 192), (0xE6B230, 224)],
-    17: [(0xE6CB8C, 224), (0xE6E758, 224), (0xE72838, 224), (0xE76918, 224), (0xE789D8, 224), (0xE79D6C, 160)],
+    1: [(0xDAEEA0, 96), (0xDB1A00, 128), (0xDB54C0, 192), (0xDB8040, 192), (0xDBA1D4, 128)],
+    2: [(0xDCC4A4, 192), (0xDD0164, 192), (0xDD3BE4, 192), (0xDD7C24, 224), (0xDD9C30, 192), (0xDDBBC4, 192), (0xDDD188, 96)],
+    3: [(0xDE0124, 192), (0xDE2144, 224), (0xDE49E0, 224), (0xDE64C8, 160)],
+    4: [(0xDEE0D4, 224), (0xDF20B4, 128), (0xDF5774, 32), (0xDF9794, 192), (0xDFD854, 224)],
+    5: [(0xE007E4, 160), (0xE030F8, 192), (0xE05E34, 160), (0xE083E8, 96)],
+    6: [(0xE0A148, 192), (0xE0BEF4, 192), (0xE0D64C, 64), (0xE0ECBC, 224), (0xE103A0, 224), (0xE12F94, 192), (0xE142C8, 224)],
+    7: [(0xE1692C, 224), (0xE1A70C, 224), (0xE1B62C, 32), (0xE1C0E4, 32)],
+    8: [(0xE1EA70, 224), (0xE21DA0, 192), (0xE23870, 224), (0xE256AC, 224)],
+    9: [(0xE26E58, 224), (0xE29CE8, 224), (0xE2C2AC, 224), (0xE2DE60, 224), (0xE30198, 192)],
+    10: [(0xE3257C, 192), (0xE3431C, 224), (0xE36504, 160), (0xE380B8, 96)],
+    11: [(0xE3C17C, 224), (0xE3F6DC, 224), (0xE42DFC, 192), (0xE4597C, 128), (0xE499FC, 224)],
+    12: [(0xDAEEA0, 96), (0xDBE214, 96), (0xDC1AF4, 64), (0xDC5734, 160), (0xDC83D8, 64)],
+    13: [(0xDE2144, 224), (0xDE8084, 224), (0xDE9A9C, 224), (0xDEB804, 224)],
+    14: [(0xE4BFA4, 160), (0xE4E2A4, 96), (0xE50DB4, 96), (0xE53160, 96), (0xE55E34, 96)],
+    15: [(0xE58118, 224), (0xE5A3B4, 160), (0xE5BB24, 128), (0xE5E2EC, 224)],
+    16: [(0xE6057C, 224), (0xE631F4, 192), (0xE641F0, 160), (0xE66AAC, 224), (0xE6A698, 192), (0xE6DB00, 224)],
+    17: [(0xE6F45C, 224), (0xE71028, 224), (0xE75108, 224), (0xE791E8, 224), (0xE7B2A8, 224), (0xE7C63C, 160)],
 }

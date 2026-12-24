@@ -17,9 +17,14 @@ def set_rules(world: "MMZero3World") -> None:
             copies_needed -= 1
         return state.has(f"Progressive {weapon}", player, copies_needed)
 
+    # Ultimate Form's let you do charge attacks without having charge
+    def has_charge(state, weapon: str, ability: str) -> bool:
+        return has_weapon_at(state, weapon, ability) or (
+            state.has("Form: Ultimate", player) and has_weapon_at(state, weapon, "Owns"))
+
     # Breaking blocks, moving platforms, and the rod jump.
     def has_rod(state):
-        return has_weapon_at(state, "Recoil Rod", "Charged Rod")
+        return has_charge(state, "Recoil Rod", "Charged Rod")
 
     def has_mobility(state):
         return state.has("Double Jump Foot Chip", player) or has_rod(state)
@@ -27,10 +32,10 @@ def set_rules(world: "MMZero3World") -> None:
     def has_flame(state):
         if not state.has("Flame Body Chip", player):
             return False
-        return (has_weapon_at(state, "Buster", "Full Charge")
-                or has_weapon_at(state, "Z-Saber", "Charged Slash")
-                or has_weapon_at(state, "Recoil Rod", "Charged Rod")
-                or has_weapon_at(state, "Shield Boomerang", "Charged Throw")
+        return (has_charge(state, "Buster", "Full Charge")
+                or has_charge(state, "Z-Saber", "Charged Slash")
+                or has_charge(state, "Recoil Rod", "Charged Rod")
+                or has_charge(state, "Shield Boomerang", "Charged Throw")
                 or (state.has("EX Skill: Split Heavens", player)
                     and has_weapon_at(state, "Z-Saber", "Owns")))
 
@@ -53,7 +58,7 @@ def set_rules(world: "MMZero3World") -> None:
     set_rule(world.multiworld.get_entrance("To Zero 2 Forms", player),
              lambda state: state.has_any([f"{stage} Access" for stage in world.stages()], player))
     world.add_location_rule("Erase Form", lambda state: has_weapon_at(state, "Shield Boomerang", "Owns"))
-    world.add_location_rule("Defense Form", lambda state: has_weapon_at(state, "Shield Boomerang", "Charged Throw"))
+    world.add_location_rule("Defense Form", lambda state: has_charge(state, "Shield Boomerang", "Charged Throw"))
     world.add_location_rule("Rise Form", lambda state: has_weapon_at(state, "Z-Saber", "Owns"))
     world.add_location_rule("Power Form", lambda state: has_weapon_at(state, "Chain Rod", "Owns"))
     world.add_location_rule("Active Form", lambda state: has_weapon_at(state, "Z-Saber", "Owns"))
