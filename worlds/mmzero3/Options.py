@@ -62,12 +62,12 @@ class StartingWeapons(OptionSet):
     default = frozenset({"Buster", "Z-Saber"})
 
 class Itemsanity(Toggle):
-    """Makes every static life energy and E-Crystal pickup a location check (82 in total)."""
+    """Makes every static life energy and E-Crystal pickup a location check (82 in Zero 3's stages, 151 in Zero 2's)."""
     display_name = "Itemsanity"
 
 
 class ExtraLifeSanity(DefaultOnToggle):
-    """Makes every 1-UP pickup a location check (10 in Zero 3's stages, 21 in Zero 2's)."""
+    """Makes every 1-UP pickup a location check (10 in Zero 3's stages, 22 in Zero 2's)."""
     display_name = "Extra Life Sanity"
 
 
@@ -178,7 +178,7 @@ class LegacyStages(Choice):
     """
     Adds stages from Mega Man Zero 2 to the seed. Chain Rod included as a fifth weapon. Zero 2 forms are also added as location checks.
 
-    Enemy Randomizer, Stage Palette Randomizer, and Itemsanity are not currently supported for these stages.
+    Enemy Randomizer and Stage Palette Randomizer are not currently supported for these stages.
 
     Off: Zero 3's 16 stages only.
 
