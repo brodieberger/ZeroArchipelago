@@ -247,8 +247,8 @@ class AirSpinSlash(Choice):
     option_double_tap = Data.AP_AIR_SPIN_DOUBLE_TAP
     default = option_hold_up
 
-class HitBlood(Toggle):
-    """Enemies splash blood (oil???) when hit, restored from the Japanese release."""
+class HitBlood(DefaultOnToggle):
+    """Enemies splash blood (oil???) when hit."""
     display_name = "Hit Blood"
 
 class ZeroColor(Choice):
