@@ -30,7 +30,7 @@ You need your own Mega Man Zero 2 (USA) ROM to patch a seed with legacy stages. 
 
 Zero 2's forms are also locations: Energy, Erase, Defense, Rise, Power, Active and X are earned through their vanilla game challenges. Proto Form is earned by clearing Yggdrasil.
 
-Enemy Randomizer and Stage Palette Randomizer are not currently supported for these stages.
+Enemy Randomizer is not currently supported for these stages.
 
 ## What items and locations get shuffled?
 

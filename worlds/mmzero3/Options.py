@@ -178,7 +178,7 @@ class LegacyStages(Choice):
     """
     Adds stages from Mega Man Zero 2 to the seed. Chain Rod included as a fifth weapon. Zero 2 forms are also added as location checks.
 
-    Enemy Randomizer and Stage Palette Randomizer are not currently supported for these stages.
+    Enemy Randomizer is not currently supported for these stages.
 
     Off: Zero 3's 16 stages only.
 
