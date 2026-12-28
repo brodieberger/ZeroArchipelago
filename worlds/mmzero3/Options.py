@@ -267,7 +267,7 @@ class ZeroColor(Choice):
     default = option_body_chip
 
 class ZeroFixedColor(Choice):
-    """Zero's color when Zero Color is Fixed.."""
+    """Zero's color when Zero Color is Fixed."""
     display_name = "Zero Fixed Color"
     option_red = 0
     option_green_light_chip_defense_form = 1
