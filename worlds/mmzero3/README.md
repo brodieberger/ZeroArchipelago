@@ -88,7 +88,7 @@ Every form except Ultimate is also a location. The challenges are based on the o
 | Power Form | Pull with the Chain Rod 30 times |
 | Active Form | Kill 20 enemies with a dashing Saber slash |
 | X Form | Kill 50 enemies with the Buster |
-| Proto Form | Clear Yggdrasil (only included if your seed does contains the stage) |
+| Proto Form | Clear Yggdrasil (only included if your seed contains the stage) |
 
 ## Cerveau Shop
 Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis screen. Items are purchasable by using e-Crystals. Press SELECT on an unbought item to send a hint for it. Prices and amount of items are configurable using YAML options.
@@ -104,10 +104,10 @@ Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis 
 
 ## Options
 - `required_secret_disks`:  
-  The percentage of the 180 secret disks you need to be holding before the final stage will open. Default is 67%, which is 120 disks.
+  The percentage of the 180 secret disks you need to be holding before the final stage will open. Default is 80%, which is 144 disks.
 
 - `required_stage_clears`:  
-  The percentage of the other stages you need to clear before the final stage will open. Default is 100%.
+  The percentage of the other stages you need to clear before the final stage will open. Default is 80%.
 
 - `final_stage_rank`:  
   The rank you must get on clearing a stage in order to count toward opening the final stage. Default is F, which means any clear will count.
@@ -188,7 +188,7 @@ Cerveau now has a shop, visit it by pressing L or R on his secret disk analysis 
   How many slots Cerveau's shop has (default 30, max 90) and how expensive they are, as a percentage.
 
 - `legacy_stages`:  
-  Adds Mega Man Zero 2's levels (and items): `all` to add 16 new levels  on top of Zero 3's for 32 stages total, or `shuffle` to shuffle them around with Zero 3's instead, with the total coutn remaining at 16. Requires a Zero 2 ROM in your Archipelago folder.
+  Adds Mega Man Zero 2's levels (and items): `all` to add 16 new levels  on top of Zero 3's for 32 stages total, or `shuffle` to shuffle them around with Zero 3's instead, with the total count remaining at 16. Requires a Zero 2 ROM in your Archipelago folder.
 
 - `legacy_shuffle_count`:  
   ONLY WHEN `shuffle` is selected for legacy_stages! How many of Zero 3's 15 stages are replaced. Set to 0 for `coin_flip` for a 50/50 chance each. NOTE: Zero 2 stages have fewer locations than Zero 3 stages, so shuffling stages can cause generation failures due to the lack of locations. If this were to happen, the world will automatically add slots to Cerveau's shop until the world can generate. Enable Extra-Life Sanity or Itemsanity for more locations if desired.

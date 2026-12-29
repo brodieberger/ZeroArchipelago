@@ -10,14 +10,14 @@ class RequiredSecretDisks(Range):
     display_name = "Required Secret Disks"
     range_start = 0
     range_end = 100
-    default = 67
+    default = 80
 
 class RequiredStageClears(Range):
     """Percentage of the available stages you must clear to open the final stage."""
     display_name = "Required Stage Clears"
     range_start = 0
     range_end = 100
-    default = 100
+    default = 80
 
 
 class ExSkillRank(Choice):
